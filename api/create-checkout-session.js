@@ -168,10 +168,13 @@ module.exports = async (req, res) => {
       metadata: { zona_spedizione: zone === 'hand' ? 'Consegna a mano' : ZONE_LABEL[zone] },
       success_url: 'https://hanamipress.xyz/successo.html',
       cancel_url: 'https://hanamipress.xyz',
-      shipping_address_collection: {
-        allowed_countries: ['IT', 'FR', 'DE', 'ES', 'AT', 'NL', 'BE', 'PT', 'US', 'GB']
-        // aggiungi/rimuovi i paesi che spedisci
-      }
+      // Con la consegna a mano Stripe non chiede l'indirizzo di spedizione
+      ...(zone === 'hand' ? {} : {
+        shipping_address_collection: {
+          allowed_countries: ['IT', 'FR', 'DE', 'ES', 'AT', 'NL', 'BE', 'PT', 'US', 'GB']
+          // aggiungi/rimuovi i paesi che spedisci
+        }
+      })
     });
 
     return res.status(200).json({ url: session.url });
