@@ -56,7 +56,7 @@ const SHIPPING = {
   world: 20
 };
 
-const LOCALES = ['it', 'en'];
+const LOCALES = ['it', 'en', 'fr'];
 const ZONE_LABEL = { italy: 'Italia', eu: 'Unione Europea', world: 'Resto del mondo' };
 const MAX_ITEMS = 30;
 const MAX_QTY = 20;
@@ -170,7 +170,7 @@ module.exports = async (req, res) => {
       // la zona scelta compare nell'ordine su Stripe (utile per riconoscere le consegne a mano)
       metadata: { zona_spedizione: zone === 'hand' ? 'Consegna a mano' : ZONE_LABEL[zone] },
       locale,
-      success_url: 'https://hanamipress.xyz' + (locale === 'en' ? '/en' : '') + '/grazie.html',
+      success_url: 'https://hanamipress.xyz' + (locale === 'en' || locale === 'fr' ? '/' + locale : '') + '/grazie.html',
       cancel_url: 'https://hanamipress.xyz',
       // Con la consegna a mano Stripe non chiede l'indirizzo di spedizione
       ...(zone === 'hand' ? {} : {
